@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation de l'API · Glyde</title>
+<meta name="description" content="API REST v1 de Glyde : clés d'accès, inventaire des VM, correspondances, vagues de test et suivi en direct. Conçue pour vos scripts et vos IA.">
+<link rel="icon" href="assets/glyde-mark.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Glyde, accueil"><img class="mark" src="assets/glyde-mark.png" alt=""><img class="word" src="assets/glyde-wordmark.png" alt="Glyde"></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="fonctionnalites.html">Fonctionnalités</a>
+      <a href="index.html#securite">Sécurité</a>
+      <a href="api.html" class="on">API</a>
+      <a href="index.html#tarifs">Tarifs</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta"><a class="btn ghost sm" href="index.html#contact">Demander une démo</a><a class="btn primary sm" href="index.html#telecharger">Télécharger</a></div>
+  </div>
+</header>
+
+<main class="wrap docs">
+  <aside class="docs-nav" aria-label="Sommaire de l'API">
+    <h5>Démarrer</h5>
+    <a href="#intro">Introduction</a>
+    <a href="#demarrage">Démarrage rapide</a>
+    <a href="#auth">Authentification</a>
+    <a href="#niveaux">Niveaux d'accès</a>
+    <a href="#erreurs">Erreurs</a>
+    <h5>Ressources</h5>
+    <a href="#status"><span class="m get">GET</span>Statut</a>
+    <a href="#vms-list"><span class="m get">GET</span>Lister les VM</a>
+    <a href="#vms-get"><span class="m get">GET</span>Une VM</a>
+    <a href="#vms-network"><span class="m put">PUT</span>IP d'une VM</a>
+    <a href="#target"><span class="m get">GET</span>Cible Proxmox</a>
+    <a href="#mappings"><span class="m put">PUT</span>Correspondances</a>
+    <h5>Vagues</h5>
+    <a href="#waves"><span class="m post">POST</span>Créer une vague</a>
+    <a href="#waves-list"><span class="m get">GET</span>Lister, consulter</a>
+    <a href="#waves-start"><span class="m post">POST</span>Lancer, annuler</a>
+    <a href="#waves-boot"><span class="m post">POST</span>Démarrer une copie</a>
+    <a href="#events"><span class="m sse">SSE</span>Suivi en direct</a>
+    <h5>Référence</h5>
+    <a href="#openapi">Spécification OpenAPI</a>
+  </aside>
+
+  <div>
+    <div class="callout pink reveal" style="margin:0 0 10px">⚑ <span><b>Aperçu.</b> L'API arrive dans la prochaine version de Glyde. Cette documentation décrit son fonctionnement prévu ; des détails peuvent encore évoluer.</span></div>
+
+    <section class="endpoint single" id="intro">
+      <div class="txt">
+        <span class="eyebrow">API REST v1</span>
+        <h2>Pilotez Glyde depuis vos scripts et vos IA</h2>
+        <p>L'API de Glyde permet de lire l'inventaire, de préparer et de lancer des vagues <b>en mode test</b>, puis de suivre leur progression en direct. Elle parle JSON, suit des chemins prévisibles et est décrite par une spécification OpenAPI : un agent IA peut la découvrir seul.</p>
+        <div class="callout info">ⓘ <span>Pour protéger votre production, <b>aucune clé ne peut lancer de bascule</b>. La bascule se lance toujours depuis l'application Glyde.</span></div>
+        <div class="params">
+          <div class="param"><b>URL de base (application Windows)</b><p><code>http://127.0.0.1:7437/api/v1</code> : port réglable dans Paramètres, accessible depuis votre poste uniquement.</p></div>
+          <div class="param"><b>URL de base (serveur Linux)</b><p><code>https://votre-serveur:8443/api/v1</code> : même écoute et même HTTPS que l'interface web.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="endpoint" id="demarrage">
+      <div class="txt">
+        <h2>Démarrage rapide</h2>
+        <p>Trois étapes pour votre premier appel.</p>
+        <div class="params">
+          <div class="param"><b>1. Activer l'API</b><p>Dans Glyde, ouvrez <b>Paramètres → API d'automatisation</b> et activez-la.</p></div>
+          <div class="param"><b>2. Créer une clé</b><p>Donnez-lui un nom (« Claude », « n8n ») et un niveau. La clé complète ne s'affiche <b>qu'une fois</b> : copiez-la.</p></div>
+          <div class="param"><b>3. Appeler l'API</b><p>Envoyez la clé dans l'en-tête <code>Authorization</code> de chaque requête.</p></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="code">
+          <div class="code-h"><button class="on" data-lang="curl">curl</button><button data-lang="py">Python</button><button data-lang="js">JavaScript</button><button class="copy">Copier</button></div>
+<pre data-lang="curl"><span class="k">export</span> GLYDE_KEY=<span class="s">"glyde_3f9a1c2b_…"</span>
+
+<span class="k">curl</span> http://127.0.0.1:7437/api/v1/status \
+  -H <span class="s">"Authorization: Bearer $GLYDE_KEY"</span></pre>
+<pre data-lang="py" hidden><span class="k">import</span> os, requests
+
+API = <span class="s">"http://127.0.0.1:7437/api/v1"</span>
+H = {<span class="s">"Authorization"</span>: <span class="s">f"Bearer {os.environ['GLYDE_KEY']}"</span>}
+
+print(requests.get(<span class="s">f"{API}/status"</span>, headers=H).json())</pre>
+<pre data-lang="js" hidden><span class="k">const</span> API = <span class="s">"http://127.0.0.1:7437/api/v1"</span>;
+<span class="k">const</span> H = { Authorization: <span class="s">`Bearer ${process.env.GLYDE_KEY}`</span> };
+
+console.log(<span class="k">await</span> (<span class="k">await</span> fetch(<span class="s">`${API}/status`</span>, { headers: H })).json());</pre>
+        </div>
+        <div class="code"><span class="label">Réponse · 200</span>
+<pre>{
+  <span class="p">"version"</span>: <span class="s">"1.1.0"</span>,
+  <span class="p">"demo"</span>: <span class="n">false</span>,
+  <span class="p">"source"</span>: <span class="s">"vcenter.exemple.local"</span>,
+  <span class="p">"target_nodes"</span>: [<span class="s">"pve3"</span>],
+  <span class="p">"running_waves"</span>: <span class="n">1</span>
+}</pre></div>
+      </div>
+    </section>
+
+    <section class="endpoint" id="auth">
+      <div class="txt">
+        <h2>Authentification</h2>
+        <p>Chaque requête porte une clé d'accès dans l'en-tête <code>Authorization: Bearer</code>. Les clés se créent et se révoquent uniquement dans l'application.</p>
+        <div class="params">
+          <div class="param"><b>Format</b><p><code>glyde_&lt;identifiant&gt;_&lt;secret&gt;</code>. Glyde ne conserve que l'empreinte du secret : une clé perdue se remplace, elle ne se récupère pas.</p></div>
+          <div class="param"><b>Révocation</b><p>Immédiate : la requête suivante reçoit <code>401</code>.</p></div>
+          <div class="param"><b>Traçabilité</b><p>Chaque action est journalisée avec le nom de la clé. La date de dernière utilisation s'affiche dans Paramètres.</p></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="code"><span class="label">Sans clé ou clé invalide · 401</span>
+<pre>{
+  <span class="p">"error"</span>: {
+    <span class="p">"code"</span>: <span class="s">"unauthorized"</span>,
+    <span class="p">"message"</span>: <span class="s">"Clé d'accès absente ou invalide."</span>
+  }
+}</pre></div>
+      </div>
+    </section>
+
+    <section class="endpoint single" id="niveaux">
+      <div class="txt">
+        <h2>Niveaux d'accès</h2>
+        <p>Chaque clé reçoit un niveau à sa création.</p>
+        <div class="table" style="margin-top:18px">
+          <table>
+            <thead><tr><th>Niveau</th><th>Peut</th><th>Ne peut pas</th></tr></thead>
+            <tbody>
+              <tr><td><span class="level read">Lecture</span></td><td>Lire l'inventaire, les alertes, la cible, les correspondances, les vagues et leur suivi</td><td>Modifier quoi que ce soit</td></tr>
+              <tr><td><span class="level test">Lecture + tests</span></td><td>Tout ce que permet Lecture, plus : saisir des IP, modifier les correspondances, créer, lancer et annuler des vagues <b>de test</b>, démarrer une copie de test</td><td>Lancer une bascule, lire ou modifier les paramètres et les secrets, gérer les clés</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="endpoint" id="erreurs">
+      <div class="txt">
+        <h2>Erreurs</h2>
+        <p>Toutes les erreurs ont la même forme. Le champ <code>code</code> est stable et fait pour être lu par un programme ; <code>message</code> est en français, pour un humain.</p>
+        <div class="params">
+          <div class="param"><b>400</b><em>invalid_request</em><p>Corps illisible ou champ invalide.</p></div>
+          <div class="param"><b>401</b><em>unauthorized</em><p>Clé absente, invalide ou révoquée.</p></div>
+          <div class="param"><b>403</b><em>forbidden</em><p>Le niveau de la clé ne permet pas cette action.</p></div>
+          <div class="param"><b>403</b><em>cutover_forbidden</em><p>Bascule demandée : elle se lance depuis l'application.</p></div>
+          <div class="param"><b>404</b><em>not_found</em><p>VM ou vague inconnue.</p></div>
+          <div class="param"><b>409</b><em>conflict</em><p>Vague déjà en cours.</p></div>
+          <div class="param"><b>422</b><em>unprocessable</em><p>Vague refusée : la liste des problèmes est dans <code>details</code>.</p></div>
+          <div class="param"><b>502</b><em>upstream_error</em><p>vCenter ou Proxmox injoignable.</p></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="code"><span class="label">Vague refusée · 422</span>
+<pre>{
+  <span class="p">"error"</span>: {
+    <span class="p">"code"</span>: <span class="s">"unprocessable"</span>,
+    <span class="p">"message"</span>: <span class="s">"La vague ne peut pas être créée."</span>,
+    <span class="p">"details"</span>: [
+      <span class="s">"srv-erp-01 : Disque RDM non migrable : Hard disk 2"</span>,
+      <span class="s">"srv-app-02 : Snapshot VMware existant"</span>
+    ]
+  }
+}</pre></div>
+      </div>
+    </section>
+
+    <section class="endpoint" id="status">
+      <div class="txt">
+        <h3>Statut</h3>
+        <span class="route"><span class="m get">GET</span>/api/v1/status</span><br><span class="level read">Lecture</span>
+        <p>Version de Glyde, mode démo, source, nœuds cibles et nombre de vagues en cours. Utile pour vérifier qu'une clé fonctionne.</p>
+      </div>
+      <div class="side"><div class="code"><span class="label">Réponse · 200</span>
+<pre>{ <span class="p">"version"</span>: <span class="s">"1.1.0"</span>, <span class="p">"demo"</span>: <span class="n">false</span>, <span class="p">"source"</span>: <span class="s">"vcenter.exemple.local"</span>,
+  <span class="p">"target_nodes"</span>: [<span class="s">"pve3"</span>], <span class="p">"running_waves"</span>: <span class="n">0</span> }</pre></div></div>
+    </section>
+
+    <section class="endpoint" id="vms-list">
+      <div class="txt">
+        <h3>Lister les VM</h3>
+        <span class="route"><span class="m get">GET</span>/api/v1/vms</span><br><span class="level read">Lecture</span>
+        <p>L'inventaire complet, avec pour chaque VM son état de préparation et ses alertes.</p>
+        <div class="params">
+          <div class="param"><b>host</b><em>facultatif</em><p>Nom d'un hôte ESXi, par exemple <code>esxi-01</code>.</p></div>
+          <div class="param"><b>state</b><em>facultatif</em><p><code>ready</code>, <code>warning</code> ou <code>blocked</code>.</p></div>
+          <div class="param"><b>q</b><em>facultatif</em><p>Recherche dans le nom, les IP et le système.</p></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="code">
+          <div class="code-h"><button class="on" data-lang="curl">curl</button><button data-lang="py">Python</button><button data-lang="js">JavaScript</button><button class="copy">Copier</button></div>
+<pre data-lang="curl"><span class="k">curl</span> <span class="s">"http://127.0.0.1:7437/api/v1/vms?state=ready"</span> \
+  -H <span class="s">"Authorization: Bearer $GLYDE_KEY"</span></pre>
+<pre data-lang="py" hidden>vms = requests.get(<span class="s">f"{API}/vms"</span>, headers=H, params={<span class="s">"state"</span>: <span class="s">"ready"</span>}).json()</pre>
+<pre data-lang="js" hidden><span class="k">const</span> vms = <span class="k">await</span> (<span class="k">await</span> fetch(<span class="s">`${API}/vms?state=ready`</span>, { headers: H })).json();</pre>
+        </div>
+        <div class="code"><span class="label">Réponse · 200</span>
+<pre>{
+  <span class="p">"vms"</span>: [{
+    <span class="p">"id"</span>: <span class="s">"vm-101"</span>, <span class="p">"name"</span>: <span class="s">"srv-web-01"</span>, <span class="p">"host"</span>: <span class="s">"esxi-01"</span>,
+    <span class="p">"os_family"</span>: <span class="s">"linux"</span>, <span class="p">"power_state"</span>: <span class="s">"POWERED_ON"</span>,
+    <span class="p">"cpu"</span>: <span class="n">2</span>, <span class="p">"memory_mb"</span>: <span class="n">4096</span>, <span class="p">"disk_gb"</span>: <span class="n">40</span>,
+    <span class="p">"ips"</span>: [<span class="s">"10.10.20.11"</span>],
+    <span class="p">"state"</span>: <span class="s">"ready"</span>, <span class="p">"issues"</span>: []
+  }]
+}</pre></div>
+      </div>
+    </section>
+
+    <section class="endpoint" id="vms-get">
+      <div class="txt">
+        <h3>Une VM</h3>
+        <span class="route"><span class="m get">GET</span>/api/v1/vms/{id}</span><br><span class="level read">Lecture</span>
+        <p>Le détail d'une VM : disques, cartes réseau (MAC, port group, IP, passerelle, DNS) et alertes avec leur code, leur gravité et leur explication.</p>
+      </div>
+      <div class="side"><div class="code"><span class="label">Extrait de réponse · 200</span>
+<pre>{ <span class="p">"id"</span>: <span class="s">"vm-302"</span>, <span class="p">"name"</span>: <span class="s">"srv-erp-01"</span>, <span class="p">"state"</span>: <span class="s">"blocked"</span>,
+  <span class="p">"issues"</span>: [{ <span class="p">"code"</span>: <span class="s">"rdm"</span>, <span class="p">"severity"</span>: <span class="s">"block"</span>,
+                <span class="p">"message"</span>: <span class="s">"Disque RDM non migrable : Hard disk 2"</span> }] }</pre></div></div>
+    </section>
+
+    <section class="endpoint" id="vms-network">
+      <div class="txt">
+        <h3>Saisir les IP d'une VM</h3>
+        <span class="route"><span class="m put">PUT</span>/api/v1/vms/{id}/network</span><br><span class="level test">Lecture + tests</span>
+        <p>Quand VMware Tools ne remonte pas les adresses, fournissez-les carte par carte, identifiées par leur MAC. Les valeurs sont validées avant d'être enregistrées.</p>
+      </div>
+      <div class="side"><div class="code"><span class="label">Corps de la requête</span>
+<pre>[{ <span class="p">"mac"</span>: <span class="s">"00:50:56:a1:12:05"</span>,
+   <span class="p">"ips"</span>: [{ <span class="p">"address"</span>: <span class="s">"10.10.20.40"</span>, <span class="p">"prefix"</span>: <span class="n">24</span> }],
+   <span class="p">"gateway"</span>: <span class="s">"10.10.20.1"</span>, <span class="p">"dns"</span>: [<span class="s">"10.10.10.5"</span>] }]</pre></div></div>
+    </section>
+
+    <section class="endpoint" id="target">
+      <div class="txt">
+        <h3>Cible Proxmox</h3>
+        <span class="route"><span class="m get">GET</span>/api/v1/target</span><br><span class="level read">Lecture</span>
+        <p>Les nœuds Proxmox, leurs bridges et leurs stockages avec l'espace libre : de quoi choisir une destination avant de créer une vague.</p>
+      </div>
+      <div class="side"><div class="code"><span class="label">Extrait de réponse · 200</span>
+<pre>{ <span class="p">"nodes"</span>: [{ <span class="p">"name"</span>: <span class="s">"pve3"</span>, <span class="p">"online"</span>: <span class="n">true</span>, <span class="p">"bridges"</span>: [<span class="s">"vmbr0"</span>, <span class="s">"vmbr1"</span>],
+  <span class="p">"storages"</span>: [{ <span class="p">"name"</span>: <span class="s">"local-lvm"</span>, <span class="p">"free_gb"</span>: <span class="n">1303</span> }] }] }</pre></div></div>
+    </section>
+
+    <section class="endpoint" id="mappings">
+      <div class="txt">
+        <h3>Correspondances</h3>
+        <span class="route"><span class="m get">GET</span>/api/v1/mappings</span> <span class="route"><span class="m put">PUT</span>/api/v1/mappings</span><br><span class="level read">Lecture</span> <span class="level test">PUT : Lecture + tests</span>
+        <p>Où chaque élément VMware atterrit sur Proxmox : port group vers bridge et tag VLAN, hôte ESXi vers nœud, datastore vers stockage.</p>
+      </div>
+      <div class="side"><div class="code"><span class="label">Corps de la requête PUT</span>
+<pre>{ <span class="p">"networks"</span>:   { <span class="p">"PG-Serveurs"</span>: { <span class="p">"bridge"</span>: <span class="s">"vmbr0"</span>, <span class="p">"vlan"</span>: <span class="n">20</span> } },
+  <span class="p">"hosts"</span>:      { <span class="p">"esxi-01"</span>: <span class="s">"pve3"</span> },
+  <span class="p">"datastores"</span>: { <span class="p">"DS-SSD-01"</span>: <span class="s">"local-lvm"</span> } }</pre></div></div>
+    </section>
+
+    <section class="endpoint" id="waves">
+      <div class="txt">
+        <h3>Créer une vague</h3>
+        <span class="route"><span class="m post">POST</span>/api/v1/waves</span><br><span class="level test">Lecture + tests</span>
+        <p>Crée une vague <b>en mode test</b>. Glyde applique les mêmes vérifications que dans l'application : pré-contrôles bloquants, correspondances complètes, numéros de VM libres, espace disque.</p>
+        <div class="params">
+          <div class="param"><b>name</b><em>facultatif</em><p>Nom de la vague. Par défaut « Vague du jj/mm hh:mm ».</p></div>
+          <div class="param"><b>mode</b><em>facultatif</em><p>Seule valeur acceptée : <code>test</code>. <code>cutover</code> renvoie <code>403 cutover_forbidden</code>.</p></div>
+          <div class="param"><b>vms</b><em>obligatoire</em><p>Liste de <code>{ id, node, storage }</code>. <code>storage</code> est facultatif : la correspondance du datastore s'applique.</p></div>
+          <div class="param"><b>parallelism</b><em>facultatif</em><p>VM migrées en même temps, 1 par défaut.</p></div>
+          <div class="param"><b>force_off</b><em>facultatif</em><p>Autorise l'extinction forcée si l'arrêt propre échoue.</p></div>
+          <div class="param"><b>dry_run</b><em>facultatif</em><p><code>true</code> : vérifie tout et renvoie problèmes et avertissements, sans rien créer.</p></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="code">
+          <div class="code-h"><button class="on" data-lang="curl">curl</button><button data-lang="py">Python</button><button data-lang="js">JavaScript</button><button class="copy">Copier</button></div>
+<pre data-lang="curl"><span class="k">curl</span> -X POST http://127.0.0.1:7437/api/v1/waves \
+  -H <span class="s">"Authorization: Bearer $GLYDE_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"name":"Prod-04","mode":"test","parallelism":2,
+       "vms":[{"id":"vm-201","node":"pve3"},
+              {"id":"vm-202","node":"pve3"}]}'</span></pre>
+<pre data-lang="py" hidden>wave = requests.post(<span class="s">f"{API}/waves"</span>, headers=H, json={
+    <span class="s">"name"</span>: <span class="s">"Prod-04"</span>, <span class="s">"mode"</span>: <span class="s">"test"</span>, <span class="s">"parallelism"</span>: <span class="n">2</span>,
+    <span class="s">"vms"</span>: [{<span class="s">"id"</span>: <span class="s">"vm-201"</span>, <span class="s">"node"</span>: <span class="s">"pve3"</span>},
+            {<span class="s">"id"</span>: <span class="s">"vm-202"</span>, <span class="s">"node"</span>: <span class="s">"pve3"</span>}],
+}).json()</pre>
+<pre data-lang="js" hidden><span class="k">const</span> wave = <span class="k">await</span> (<span class="k">await</span> fetch(<span class="s">`${API}/waves`</span>, {
+  method: <span class="s">"POST"</span>, headers: { ...H, <span class="s">"Content-Type"</span>: <span class="s">"application/json"</span> },
+  body: JSON.stringify({ name: <span class="s">"Prod-04"</span>, mode: <span class="s">"test"</span>, parallelism: <span class="n">2</span>,
+    vms: [{ id: <span class="s">"vm-201"</span>, node: <span class="s">"pve3"</span> }, { id: <span class="s">"vm-202"</span>, node: <span class="s">"pve3"</span> }] }),
+})).json();</pre>
+        </div>
+        <div class="code"><span class="label">Réponse · 201</span>
+<pre>{ <span class="p">"id"</span>: <span class="s">"9f229d96b31c"</span>, <span class="p">"name"</span>: <span class="s">"Prod-04"</span>, <span class="p">"mode"</span>: <span class="s">"test"</span>,
+  <span class="p">"status"</span>: <span class="s">"pending"</span>, <span class="p">"total"</span>: <span class="n">2</span>, <span class="p">"size_gb"</span>: <span class="n">170</span>,
+  <span class="p">"warnings"</span>: [] }</pre></div>
+      </div>
+    </section>
+
+    <section class="endpoint" id="waves-list">
+      <div class="txt">
+        <h3>Lister et consulter les vagues</h3>
+        <span class="route"><span class="m get">GET</span>/api/v1/waves</span> <span class="route"><span class="m get">GET</span>/api/v1/waves/{id}</span><br><span class="level read">Lecture</span>
+        <p>La liste renvoie un résumé de chaque vague (statut, progression, VM terminées). Le détail ajoute chaque VM avec ses étapes, son numéro Proxmox et son journal.</p>
+      </div>
+      <div class="side"><div class="code"><span class="label">Extrait du détail · 200</span>
+<pre>{ <span class="p">"id"</span>: <span class="s">"9f229d96b31c"</span>, <span class="p">"status"</span>: <span class="s">"running"</span>, <span class="p">"progress"</span>: <span class="n">54</span>,
+  <span class="p">"vms"</span>: [{ <span class="p">"id"</span>: <span class="s">"vm-201"</span>, <span class="p">"vmid"</span>: <span class="n">105</span>, <span class="p">"status"</span>: <span class="s">"running"</span>,
+            <span class="p">"steps"</span>: [{ <span class="p">"name"</span>: <span class="s">"copy"</span>, <span class="p">"status"</span>: <span class="s">"running"</span>, <span class="p">"progress"</span>: <span class="n">62</span> }] }] }</pre></div></div>
+    </section>
+
+    <section class="endpoint" id="waves-start">
+      <div class="txt">
+        <h3>Lancer et annuler</h3>
+        <span class="route"><span class="m post">POST</span>/api/v1/waves/{id}/start</span> <span class="route"><span class="m post">POST</span>/api/v1/waves/{id}/cancel</span><br><span class="level test">Lecture + tests</span>
+        <p><b>start</b> lance la vague, ou relance les VM non terminées. <b>cancel</b> interrompt la VM en cours : en mode test, sa source est rallumée. Une vague de bascule créée dans l'application ne peut pas être lancée par l'API.</p>
+      </div>
+      <div class="side"><div class="code"><span class="label">Vague de bascule · 403</span>
+<pre>{ <span class="p">"error"</span>: { <span class="p">"code"</span>: <span class="s">"cutover_forbidden"</span>,
+  <span class="p">"message"</span>: <span class="s">"La bascule se lance depuis l'application Glyde."</span> } }</pre></div></div>
+    </section>
+
+    <section class="endpoint" id="waves-boot">
+      <div class="txt">
+        <h3>Démarrer une copie de test</h3>
+        <span class="route"><span class="m post">POST</span>/api/v1/waves/{id}/vms/{vm_id}/boot</span><br><span class="level test">Lecture + tests</span>
+        <p>Démarre la copie Proxmox d'une VM terminée en mode test. Ses cartes réseau restent débranchées : aucun conflit possible avec la VM d'origine.</p>
+      </div>
+      <div class="side"><div class="code"><span class="label">Réponse · 202</span><pre>{ <span class="p">"status"</span>: <span class="s">"booting"</span>, <span class="p">"vmid"</span>: <span class="n">105</span>, <span class="p">"node"</span>: <span class="s">"pve3"</span> }</pre></div></div>
+    </section>
+
+    <section class="endpoint" id="events">
+      <div class="txt">
+        <h3>Suivi en direct</h3>
+        <span class="route"><span class="m sse">SSE</span>/api/v1/waves/{id}/events</span><br><span class="level read">Lecture</span>
+        <p>Un flux d'événements (Server-Sent Events) qui pousse chaque changement : progression, étape commencée ou terminée, ligne de journal, fin de la vague. Le flux se ferme à la fin de la vague.</p>
+        <div class="params">
+          <div class="param"><b>progress</b><p>Progression globale et par VM.</p></div>
+          <div class="param"><b>step</b><p>Une étape change de statut.</p></div>
+          <div class="param"><b>log</b><p>Nouvelle ligne de journal.</p></div>
+          <div class="param"><b>done</b><p>Fin de la vague, avec son statut final.</p></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="code">
+          <div class="code-h"><button class="on" data-lang="curl">curl</button><button data-lang="py">Python</button><button data-lang="js">JavaScript</button><button class="copy">Copier</button></div>
+<pre data-lang="curl"><span class="k">curl</span> -N http://127.0.0.1:7437/api/v1/waves/9f229d96b31c/events \
+  -H <span class="s">"Authorization: Bearer $GLYDE_KEY"</span></pre>
+<pre data-lang="py" hidden><span class="k">with</span> requests.get(<span class="s">f"{API}/waves/{wave['id']}/events"</span>, headers=H, stream=<span class="n">True</span>) <span class="k">as</span> r:
+    <span class="k">for</span> line <span class="k">in</span> r.iter_lines(decode_unicode=<span class="n">True</span>):
+        <span class="k">if</span> line: print(line)</pre>
+<pre data-lang="js" hidden><span class="k">const</span> r = <span class="k">await</span> fetch(<span class="s">`${API}/waves/${wave.id}/events`</span>, { headers: H });
+<span class="k">for await</span> (<span class="k">const</span> chunk <span class="k">of</span> r.body.pipeThrough(<span class="k">new</span> TextDecoderStream()))
+  process.stdout.write(chunk);</pre>
+        </div>
+        <div class="code"><span class="label">Flux</span>
+<pre><span class="p">event</span>: step
+<span class="p">data</span>: {<span class="s">"vm"</span>:<span class="s">"vm-201"</span>,<span class="s">"step"</span>:<span class="s">"copy"</span>,<span class="s">"status"</span>:<span class="s">"done"</span>}
+
+<span class="p">event</span>: progress
+<span class="p">data</span>: {<span class="s">"progress"</span>:<span class="n">72</span>,<span class="s">"done"</span>:<span class="n">1</span>,<span class="s">"total"</span>:<span class="n">2</span>}
+
+<span class="p">event</span>: done
+<span class="p">data</span>: {<span class="s">"status"</span>:<span class="s">"done"</span>}</pre></div>
+      </div>
+    </section>
+
+    <section class="endpoint single" id="openapi">
+      <div class="txt">
+        <h2>Spécification OpenAPI</h2>
+        <span class="route"><span class="m get">GET</span>/api/v1/openapi.json</span><br><span class="level none">Sans clé</span>
+        <p>La description complète de l'API au format OpenAPI 3.1. Donnez cette adresse à un agent IA ou à un générateur de client : il connaîtra chaque route, chaque champ et chaque erreur. Elle ne contient aucune donnée de votre infrastructure.</p>
+        <div class="callout info">ⓘ <span>Astuce pour une IA : « Lis <code>http://127.0.0.1:7437/api/v1/openapi.json</code>, liste les VM prêtes, puis crée une vague de test en <code>dry_run</code> et montre-moi le résultat avant de la lancer. »</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="index.html"><img class="mark" src="assets/glyde-mark.png" alt=""><img class="word" src="assets/glyde-wordmark.png" alt="Glyde"></a><p class="about">La migration de VMware vers Proxmox VE, sûre et sans rien casser.</p></div>
+    <div><h4>Produit</h4><a href="fonctionnalites.html">Fonctionnalités</a><a href="index.html#securite">Sécurité</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#telecharger">Télécharger</a></div>
+    <div><h4>Développeurs</h4><a href="api.html">Documentation de l'API</a><a href="#auth">Authentification</a><a href="#waves">Vagues</a></div>
+    <div><h4>Ressources</h4><a href="index.html#faq">FAQ</a><a href="fonctionnalites.html#prerequis">Prérequis</a><a href="index.html#contact">Contact</a></div>
+    <p class="legal">© 2026 Hugo Bertagna. Glyde est un logiciel propriétaire. VMware, vSphere et ESXi sont des marques de Broadcom Inc. Proxmox est une marque de Proxmox Server Solutions GmbH. Glyde n'est affilié à aucune de ces sociétés.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

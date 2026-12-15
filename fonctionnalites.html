@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonctionnalités · Glyde</title>
+<meta name="description" content="Tout ce que fait Glyde pour migrer vos VM de VMware vers Proxmox VE : inventaire, pré-contrôles, IP conservées, vagues, modes test et bascule, préparation hors ligne.">
+<link rel="icon" href="assets/glyde-mark.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Glyde, accueil"><img class="mark" src="assets/glyde-mark.png" alt=""><img class="word" src="assets/glyde-wordmark.png" alt="Glyde"></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="fonctionnalites.html" class="on">Fonctionnalités</a>
+      <a href="index.html#securite">Sécurité</a>
+      <a href="api.html">API</a>
+      <a href="index.html#tarifs">Tarifs</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta"><a class="btn ghost sm" href="index.html#contact">Demander une démo</a><a class="btn primary sm" href="index.html#telecharger">Télécharger</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-hero">
+    <span class="eyebrow reveal">Fonctionnalités</span>
+    <h1 class="reveal">De l'inventaire à la bascule,<br><span class="grad-text">chaque étape est guidée</span></h1>
+    <p class="reveal">Glyde orchestre l'import natif de Proxmox et ajoute ce qui manque pour migrer sereinement : les vérifications, les IP, les vagues et le suivi.</p>
+  </div>
+
+  <div class="feature reveal">
+    <div class="txt">
+      <span class="eyebrow">Inventaire</span>
+      <h2>Tout votre vCenter, lu en quelques secondes</h2>
+      <p>Les hôtes et leurs VM sont lus en parallèle. Pour chaque VM : système, processeurs, mémoire, disques, cartes réseau, adresses IP et état.</p>
+      <ul>
+        <li><span><b>Filtres immédiats</b> par hôte, système et état (prêtes, à corriger), avec une recherche par nom, IP ou OS.</span></li>
+        <li><span><b>Les raisons en clair</b> : chaque alerte dit ce qui bloque et comment le corriger.</span></li>
+        <li><span><b>IP manuelles</b> : si VMware Tools est absent, vous saisissez les adresses, Glyde les valide.</span></li>
+      </ul>
+    </div>
+    <div class="frame"><img src="assets/screens/inventaire.jpg" alt="Inventaire de Glyde" width="2160" height="1350" loading="lazy"></div>
+  </div>
+
+  <section id="controles" style="padding-top:100px">
+    <div class="sec-head reveal"><span class="eyebrow">Pré-contrôles</span><h2>Ce que Glyde vérifie avant de toucher à quoi que ce soit</h2><p>Un contrôle bloquant empêche la VM d'entrer dans une vague. Un avertissement vous prévient sans bloquer.</p></div>
+    <div class="table reveal">
+      <table>
+        <thead><tr><th>Contrôle</th><th>Effet</th><th>Pourquoi</th></tr></thead>
+        <tbody>
+          <tr><td>Snapshot VMware existant</td><td><span class="chip bad">Bloquant</span></td><td>L'import lit mal une chaîne de snapshots : à consolider avant.</td></tr>
+          <tr><td>Disque RDM</td><td><span class="chip bad">Bloquant</span></td><td>Un disque physique mappé ne se copie pas comme un disque virtuel.</td></tr>
+          <tr><td>Disque en mode indépendant</td><td><span class="chip bad">Bloquant</span></td><td>À repasser en mode dépendant pour une copie cohérente.</td></tr>
+          <tr><td>vTPM présent</td><td><span class="chip bad">Bloquant</span></td><td>Son contenu (BitLocker, clés) ne peut pas être repris.</td></tr>
+          <tr><td>VM chiffrée par vSphere</td><td><span class="chip bad">Bloquant</span></td><td>À déchiffrer avant la migration.</td></tr>
+          <tr><td>Firmware non pris en charge</td><td><span class="chip bad">Bloquant</span></td><td>Seuls BIOS et UEFI sont repris.</td></tr>
+          <tr><td>Contrôles matériels impossibles</td><td><span class="chip bad">Bloquant</span></td><td>Sans ces vérifications, une VM à risque pourrait passer : Glyde préfère bloquer.</td></tr>
+          <tr><td>Secure Boot UEFI</td><td><span class="chip warn">Avertissement</span></td><td>À vérifier au premier démarrage de la copie.</td></tr>
+          <tr><td>Contrôleur disque inhabituel</td><td><span class="chip warn">Avertissement</span></td><td>BusLogic, NVMe ou LSI Logic parallèle en UEFI demandent une vérification.</td></tr>
+          <tr><td>VMware Tools arrêtés</td><td><span class="chip warn">Avertissement</span></td><td>L'extinction propre est impossible : l'extinction forcée doit être autorisée.</td></tr>
+          <tr><td>Espace insuffisant</td><td><span class="chip warn">Avertissement</span></td><td>Les disques dépassent l'espace libre du stockage Proxmox choisi.</td></tr>
+          <tr><td>OS non reconnu, IP inconnues</td><td><span class="chip warn">Avertissement</span></td><td>Le réseau de la copie est à vérifier, ou les IP à saisir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="feature rev reveal">
+    <div class="txt">
+      <span class="eyebrow">Réseau</span>
+      <h2>Les adresses IP suivent la VM</h2>
+      <p>C'est souvent le point le plus pénible d'une migration. Glyde le traite pour vous, directement dans la copie.</p>
+      <ul>
+        <li><span><b>Relevé automatique</b> des IP, préfixes, passerelles et DNS par VMware Tools, carte par carte.</span></li>
+        <li><span><b>Mêmes adresses MAC</b> : chaque carte VirtIO reprend la MAC de la carte VMware.</span></li>
+        <li><span><b>Linux</b> : configuration réécrite pour netplan, NetworkManager ou ifupdown, ancienne config sauvegardée.</span></li>
+        <li><span><b>Windows</b> : pilotes VirtIO injectés et IP réappliquée au premier démarrage.</span></li>
+        <li><span><b>VLAN et multi-cartes</b> : chaque port group va sur son bridge et son tag.</span></li>
+      </ul>
+    </div>
+    <div class="frame"><img src="assets/screens/correspondances.jpg" alt="Correspondances réseaux, hôtes et datastores" width="2160" height="1350" loading="lazy"></div>
+  </div>
+
+  <div class="feature reveal">
+    <div class="txt">
+      <span class="eyebrow">Vagues</span>
+      <h2>Migrez par lots, suivez tout en direct</h2>
+      <p>Une vague regroupe les VM à migrer ensemble. Vous choisissez le mode, le nœud, le stockage et le nombre de migrations en parallèle.</p>
+      <ul>
+        <li><span><b>Numéros de VM libres</b> attribués automatiquement, revérifiés juste avant la copie.</span></li>
+        <li><span><b>Espace disque vérifié</b> par stockage, en additionnant toutes les VM de la vague.</span></li>
+        <li><span><b>Étapes cochées en direct</b> : vérifications, extinction, copie, préparation, démarrage.</span></li>
+        <li><span><b>Reprise</b> des VM non terminées après une annulation ou un incident.</span></li>
+      </ul>
+    </div>
+    <div class="frame"><img src="assets/screens/vague.jpg" alt="Vague en cours de migration" width="2160" height="1350" loading="lazy"></div>
+  </div>
+
+  <section id="modes" style="padding-top:100px">
+    <div class="sec-head reveal"><span class="eyebrow">Deux modes</span><h2>Tester d'abord, basculer ensuite</h2></div>
+    <div class="table reveal">
+      <table>
+        <thead><tr><th></th><th>Mode test</th><th>Mode bascule</th></tr></thead>
+        <tbody>
+          <tr><td><b>VM source</b></td><td>Éteinte pendant la copie, puis <b>rallumée</b>, même en cas d'échec</td><td>Éteinte proprement et <b>conservée intacte</b></td></tr>
+          <tr><td><b>Copie Proxmox</b></td><td>Cartes réseau <b>débranchées</b>, démarrage manuel pour vérifier</td><td><b>Démarrée</b> avec le réseau</td></tr>
+          <tr><td><b>Usage</b></td><td>Valider une migration sans risque pour la production</td><td>Basculer pour de bon, avec retour arrière possible</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="feature rev reveal">
+    <div class="txt">
+      <span class="eyebrow">Application</span>
+      <h2>Une vraie application, sur Windows comme sur Linux</h2>
+      <p>Un seul exécutable, sans installation compliquée ni dépendance.</p>
+      <ul>
+        <li><span><b>Windows</b> : Glyde s'ouvre dans sa propre fenêtre. L'interface n'écoute que sur votre poste, protégée par un jeton tiré à chaque lancement.</span></li>
+        <li><span><b>Linux</b> : mode serveur avec interface web, mot de passe et HTTPS, idéal dans une VM ou un conteneur sur votre Proxmox.</span></li>
+        <li><span><b>Fermeture sûre</b> : fermer pendant une vague demande confirmation et annule proprement.</span></li>
+        <li><span><b>Mode démo</b> : toute l'application sur une infrastructure simulée.</span></li>
+      </ul>
+    </div>
+    <div class="frame"><img src="assets/screens/nouvelle-vague.jpg" alt="Création d'une nouvelle vague" width="2160" height="1350" loading="lazy"></div>
+  </div>
+
+  <section id="prerequis" style="padding-top:100px">
+    <div class="sec-head reveal"><span class="eyebrow">Prérequis</span><h2>Ce qu'il vous faut</h2></div>
+    <div class="table reveal">
+      <table>
+        <thead><tr><th>Composant</th><th>Version ou besoin</th></tr></thead>
+        <tbody>
+          <tr><td>vCenter</td><td>6.7 et plus (API REST, ancienne API détectée automatiquement)</td></tr>
+          <tr><td>ESXi</td><td>6.5 à 8.0, accès root pour la copie directe</td></tr>
+          <tr><td>Proxmox VE</td><td>8.2 et plus, ou 9.x, avec un jeton API</td></tr>
+          <tr><td>Nœud Proxmox</td><td><code>libguestfs-tools</code> ; pour Windows, <code>virt-v2v</code> et l'ISO <code>virtio-win</code></td></tr>
+          <tr><td>Poste ou serveur Glyde</td><td>Windows 10/11 ou Linux, accès SSH par clé vers les nœuds Proxmox</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="feuille-de-route" style="padding-top:100px">
+    <div class="sec-head reveal"><span class="eyebrow">Feuille de route</span><h2>Ce qui arrive</h2></div>
+    <div class="roadmap">
+      <article class="tile reveal"><span class="soon">Prochaine version</span><h3>API d'automatisation</h3><p>Clés d'accès, OpenAPI, suivi en direct, pour vos scripts et vos IA.</p></article>
+      <article class="tile reveal"><span class="soon">Prochaine version</span><h3>Validation après migration</h3><p>L'agent invité confirme que la copie répond, avec les bonnes IP et les bons ports.</p></article>
+      <article class="tile reveal"><span class="soon">Plus tard</span><h3>Migration tiède</h3><p>Copie pendant que la VM tourne, coupure limitée à la dernière synchronisation.</p></article>
+    </div>
+  </section>
+
+  <div class="final reveal">
+    <h2>Essayez la démo en un double-clic</h2>
+    <p>Aucune infrastructure nécessaire : Glyde simule un vCenter, trois hôtes et un nœud Proxmox.</p>
+    <div class="ctas"><a class="btn light" href="index.html#telecharger">Télécharger Glyde</a><a class="btn outline" href="api.html">Voir l'API</a></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="index.html"><img class="mark" src="assets/glyde-mark.png" alt=""><img class="word" src="assets/glyde-wordmark.png" alt="Glyde"></a><p class="about">La migration de VMware vers Proxmox VE, sûre et sans rien casser.</p></div>
+    <div><h4>Produit</h4><a href="fonctionnalites.html">Fonctionnalités</a><a href="index.html#securite">Sécurité</a><a href="index.html#tarifs">Tarifs</a><a href="index.html#telecharger">Télécharger</a></div>
+    <div><h4>Développeurs</h4><a href="api.html">Documentation de l'API</a><a href="api.html#auth">Authentification</a><a href="api.html#waves">Vagues</a></div>
+    <div><h4>Ressources</h4><a href="index.html#faq">FAQ</a><a href="#prerequis">Prérequis</a><a href="index.html#contact">Contact</a></div>
+    <p class="legal">© 2026 Hugo Bertagna. Glyde est un logiciel propriétaire. VMware, vSphere et ESXi sont des marques de Broadcom Inc. Proxmox est une marque de Proxmox Server Solutions GmbH. Glyde n'est affilié à aucune de ces sociétés. Police Inter, SIL Open Font License 1.1.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

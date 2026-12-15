@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyde : migrez de VMware vers Proxmox, sans rien casser</title>
+<meta name="description" content="Glyde inventorie votre vCenter, vérifie chaque VM et la copie vers Proxmox VE par vagues, en conservant ses adresses IP. Rien n'est jamais supprimé côté VMware.">
+<link rel="icon" href="assets/glyde-mark.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Glyde, accueil"><img class="mark" src="assets/glyde-mark.png" alt=""><img class="word" src="assets/glyde-wordmark.png" alt="Glyde"></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="fonctionnalites.html">Fonctionnalités</a>
+      <a href="#securite">Sécurité</a>
+      <a href="api.html">API</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn ghost sm" href="#contact">Demander une démo</a>
+      <a class="btn primary sm" href="#telecharger">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Héros -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill-badge reveal"><b>Nouveau</b>Application Windows et serveur Linux, en un seul exécutable</span>
+      <h1 class="reveal">Quittez VMware.<br><span class="grad-text">Glissez vers Proxmox.</span></h1>
+      <p class="lead reveal">Glyde lit votre vCenter, vérifie chaque machine virtuelle, puis la copie vers Proxmox VE par vagues, en gardant ses adresses IP. Rien n'est jamais supprimé côté VMware.</p>
+      <div class="ctas reveal">
+        <a class="btn primary" href="#telecharger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Télécharger pour Windows</a>
+        <a class="btn ghost" href="#comment">Voir comment ça marche</a>
+      </div>
+      <div class="trust reveal"><span>Gratuit jusqu'à 10 VM</span><span>Aucun agent dans vos VM</span><span>Mode démo intégré</span></div>
+
+      <div class="shot reveal">
+        <div class="frame"><img src="assets/screens/accueil.jpg" alt="Tableau de bord de Glyde : vagues, VM prêtes et à corriger" width="2160" height="1350"></div>
+        <div class="float-chip c1"><span class="ic" style="background:#ff6fa8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12h12m0 0-4-4m4 4-4 4M20 5v14"/></svg></span><div>srv-db-01 · copie 78 %<small>vers pve3 · local-lvm</small></div></div>
+        <div class="float-chip c2"><span class="ic" style="background:#2f9e6e"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div>IP 10.10.20.21 conservée<small>même MAC, même passerelle</small></div></div>
+        <div class="float-chip c3"><span class="ic" style="background:#7a4fe0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div>Source intacte<small>rien n'est supprimé côté VMware</small></div></div>
+      </div>
+
+      <div class="compat reveal">
+        <div class="logos"><img src="assets/logo-vmware.svg" alt="VMware"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg><img src="assets/logo-proxmox.svg" alt="Proxmox"></div>
+        <span>vCenter 6.7 et plus · ESXi 6.5 à 8.0 · Proxmox VE 8.2 et 9</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section id="comment">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Comment ça marche</span><h2>Quatre étapes, aucune surprise</h2><p>Glyde suit le chemin qu'un administrateur prudent suivrait à la main, sans les heures de copier-coller.</p></div>
+      <div class="steps">
+        <div class="step reveal"><h3>Connectez</h3><p>Renseignez votre vCenter, vos hôtes ESXi et un jeton API Proxmox. Glyde teste tout d'un clic.</p></div>
+        <div class="step reveal"><h3>Associez</h3><p>Chaque port group devient un bridge et un VLAN, chaque hôte un nœud, chaque datastore un stockage.</p></div>
+        <div class="step reveal"><h3>Testez</h3><p>En mode test, la VM source est rallumée après la copie. Vous démarrez la copie réseau débranché pour vérifier.</p></div>
+        <div class="step reveal"><h3>Basculez</h3><p>Quand le test est bon, la bascule éteint proprement la source, la garde intacte et démarre la copie sur Proxmox.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fonctionnalités en bento -->
+  <section id="fonctionnalites">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Fonctionnalités</span><h2>Tout ce qu'une migration demande.<br>Rien de superflu.</h2></div>
+      <div class="bento">
+        <article class="tile w4 reveal">
+          <span class="ic" style="background:#ff6fa8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg></span>
+          <h3>Inventaire et pré-contrôles</h3>
+          <p>Toutes vos VM, tous vos hôtes, lus en parallèle. Avant même de lancer quoi que ce soit, Glyde signale ce qui bloquera et ce qu'il faudra vérifier.</p>
+          <div class="chips"><span class="chip bad">Disque RDM</span><span class="chip bad">vTPM</span><span class="chip bad">VM chiffrée</span><span class="chip bad">Snapshot existant</span><span class="chip warn">Secure Boot</span><span class="chip warn">Espace insuffisant</span><span class="chip warn">VMware Tools arrêtés</span><span class="chip ok">Prête</span></div>
+        </article>
+        <article class="tile w2 dark reveal">
+          <span class="ic" style="background:#7a4fe0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <h3>Les IP suivent</h3>
+          <p>Adresses, passerelles, DNS et MAC relevés par VMware Tools, puis réécrits dans la copie : netplan, NetworkManager, ifupdown et Windows.</p>
+        </article>
+        <article class="tile w3 reveal">
+          <span class="ic" style="background:#4f7dff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
+          <h3>Des vagues, pas des nuits blanches</h3>
+          <p>Migrez par lots, plusieurs VM en parallèle, avec la progression et le journal de chaque étape en direct.</p>
+          <div class="mini-bars"><div class="mini-bar">srv-web-01<span class="track"><i></i></span><span>96 %</span></div><div class="mini-bar">srv-db-01<span class="track"><i style="animation-delay:-1.4s"></i></span><span>39 %</span></div><div class="mini-bar">srv-mail-01<span class="track"><i style="animation-delay:-2.6s"></i></span><span>62 %</span></div></div>
+        </article>
+        <article class="tile w3 reveal">
+          <span class="ic" style="background:#ff8a3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/></svg></span>
+          <h3>Un mode test sans risque</h3>
+          <p>La source est rallumée après la copie, même en cas d'échec. La copie est créée réseau débranché : aucun conflit d'IP avec la production.</p>
+        </article>
+        <article class="tile w2 reveal">
+          <span class="ic" style="background:#2f9e6e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></span>
+          <h3>Préparation hors ligne</h3>
+          <p>Pilotes VirtIO et réseau injectés dans la copie, sur le nœud Proxmox. L'intérieur de vos VM sources n'est jamais touché.</p>
+        </article>
+        <article class="tile w4 dark reveal">
+          <span class="soon">Bientôt</span>
+          <span class="ic" style="background:#e2468f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 5l-4 14"/></svg></span>
+          <h3>Une API pour vos scripts et vos IA</h3>
+          <p>Clés d'accès, spécification OpenAPI, suivi en direct. Une IA peut préparer et lancer vos vagues de test ; la bascule reste dans vos mains.</p>
+          <div class="term"><span class="c"># créer une vague de test</span><br><span class="k">curl</span> -X POST http://127.0.0.1:7437/api/v1/waves \<br>&nbsp;&nbsp;-H <span class="s">"Authorization: Bearer glyde_…"</span> \<br>&nbsp;&nbsp;-d <span class="s">'{"mode":"test","vms":["vm-101","vm-102"]}'</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visite guidée -->
+  <section id="visite">
+    <div class="wrap tour" data-tour>
+      <div class="sec-head reveal"><span class="eyebrow">Visite guidée</span><h2>Une interface que l'on comprend en une minute</h2></div>
+      <div class="tour-tabs reveal">
+        <button class="on" data-src="assets/screens/accueil.jpg" data-cap="La vue d'ensemble : l'état de vos VM, les vagues récentes et le chemin conseillé.">Vue d'ensemble</button>
+        <button data-src="assets/screens/inventaire.jpg" data-cap="L'inventaire : chaque VM avec ses IP, ses disques et ce qui la bloque, en clair.">Inventaire</button>
+        <button data-src="assets/screens/nouvelle-vague.jpg" data-cap="Nouvelle vague : mode test ou bascule, nœud et stockage, espace disque vérifié.">Nouvelle vague</button>
+        <button data-src="assets/screens/vague.jpg" data-cap="Vague en cours : chaque étape cochée en direct, avec le journal détaillé de chaque VM.">Vague en cours</button>
+        <button data-src="assets/screens/correspondances.jpg" data-cap="Correspondances : où chaque réseau, hôte et datastore VMware atterrit sur Proxmox.">Correspondances</button>
+      </div>
+      <div class="frame reveal"><img src="assets/screens/accueil.jpg" alt="Vue d'ensemble" width="2160" height="1350" loading="lazy"></div>
+      <p class="tour-cap">La vue d'ensemble : l'état de vos VM, les vagues récentes et le chemin conseillé.</p>
+    </div>
+  </section>
+
+  <!-- Sécurité -->
+  <section id="securite">
+    <div class="wrap">
+      <div class="safe reveal">
+        <div class="sec-head"><span class="eyebrow">Sûr par conception</span><h2>Votre production n'est jamais en jeu</h2><p>Les règles de sûreté ne sont pas des options : elles sont écrites dans le code et vérifiées par des tests à chaque version.</p></div>
+        <div class="safe-grid">
+          <div class="safe-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></svg><h3>Rien supprimé côté VMware</h3><p>Glyde lit, éteint proprement et rallume. Aucune fonction de suppression ou de reconfiguration n'existe dans son code.</p></div>
+          <div class="safe-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6"/></svg><h3>Rien écrasé côté Proxmox</h3><p>Les numéros de VM sont pris parmi les libres et revérifiés juste avant la copie. Jamais d'écrasement de VM ni de disque.</p></div>
+          <div class="safe-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7Z"/><circle cx="12" cy="12" r="3"/></svg><h3>Sources jamais modifiées</h3><p>Aucun agent, aucun script dans vos VM. Toute la préparation se fait sur la copie, hors ligne.</p></div>
+          <div class="safe-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Secrets protégés</h3><p>Mots de passe et jetons ne sont jamais journalisés ni renvoyés. Fichier de configuration lisible par vous seul.</p></div>
+          <div class="safe-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><h3>Pré-contrôles bloquants</h3><p>Disques RDM, vTPM, VM chiffrées, snapshots : une VM à risque ne peut pas entrer dans une vague.</p></div>
+          <div class="safe-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><h3>Retour arrière immédiat</h3><p>En bascule, la source est éteinte mais conservée intacte : la rallumer suffit pour revenir en arrière.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API -->
+  <section id="api">
+    <div class="wrap split">
+      <div class="txt reveal">
+        <span class="eyebrow">API REST · bientôt</span>
+        <h2>Automatisez avec vos scripts,<br>ou confiez-le à une IA</h2>
+        <p>Une API propre et versionnée pour lire l'inventaire, préparer et lancer des vagues de test, et suivre leur progression en direct.</p>
+        <ul>
+          <li>Clés d'accès nommées, révocables, affichées une seule fois</li>
+          <li>Spécification OpenAPI : une IA sait tout de suite quoi appeler</li>
+          <li>La bascule reste dans l'application : une clé ne peut jamais la lancer</li>
+        </ul>
+        <a class="btn ghost" href="api.html">Lire la documentation de l'API</a>
+      </div>
+      <div class="code reveal">
+        <div class="code-h"><button class="on" data-lang="curl">curl</button><button data-lang="py">Python</button><button data-lang="js">JavaScript</button><button class="copy">Copier</button></div>
+<pre data-lang="curl"><span class="c"># Vérifier une vague sans rien créer</span>
+<span class="k">curl</span> -X POST http://127.0.0.1:7437/api/v1/waves \
+  -H <span class="s">"Authorization: Bearer $GLYDE_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"name":"Prod-04","mode":"test","dry_run":true,
+       "vms":[{"id":"vm-202","node":"pve3"}]}'</span></pre>
+<pre data-lang="py" hidden><span class="k">import</span> os, requests
+
+r = requests.post(
+    <span class="s">"http://127.0.0.1:7437/api/v1/waves"</span>,
+    headers={<span class="s">"Authorization"</span>: <span class="s">f"Bearer {os.environ['GLYDE_KEY']}"</span>},
+    json={<span class="s">"name"</span>: <span class="s">"Prod-04"</span>, <span class="s">"mode"</span>: <span class="s">"test"</span>, <span class="s">"dry_run"</span>: <span class="n">True</span>,
+          <span class="s">"vms"</span>: [{<span class="s">"id"</span>: <span class="s">"vm-202"</span>, <span class="s">"node"</span>: <span class="s">"pve3"</span>}]},
+)
+print(r.json())</pre>
+<pre data-lang="js" hidden><span class="k">const</span> r = <span class="k">await</span> fetch(<span class="s">"http://127.0.0.1:7437/api/v1/waves"</span>, {
+  method: <span class="s">"POST"</span>,
+  headers: { Authorization: <span class="s">`Bearer ${process.env.GLYDE_KEY}`</span>,
+             <span class="s">"Content-Type"</span>: <span class="s">"application/json"</span> },
+  body: JSON.stringify({ name: <span class="s">"Prod-04"</span>, mode: <span class="s">"test"</span>, dry_run: <span class="n">true</span>,
+                         vms: [{ id: <span class="s">"vm-202"</span>, node: <span class="s">"pve3"</span> }] }),
+});
+console.log(<span class="k">await</span> r.json());</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tarifs -->
+  <section id="tarifs">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Tarifs</span><h2>Payez le projet, pas l'abonnement</h2><p>Des licences par projet de migration, vérifiées hors ligne : aucune connexion Internet requise pendant la migration.</p></div>
+      <div class="prices">
+        <div class="price reveal"><h3>Gratuit</h3><div class="amount">0 €</div><p class="desc">Pour essayer sur de vraies VM.</p><ul><li>10 VM migrées au total</li><li>Mode test et mode bascule</li><li>Toutes les vérifications</li><li>Mode démo illimité</li></ul><a class="btn ghost" href="#telecharger">Télécharger</a></div>
+        <div class="price featured reveal"><h3>Projet</h3><div class="amount">Sur devis <small>· 6 mois</small></div><p class="desc">Pour une migration complète.</p><ul><li>S : 50 VM · M : 200 VM · L : 500 VM</li><li>Vagues planifiées</li><li>Rapport de vague exportable</li><li>API d'automatisation</li></ul><a class="btn primary" href="#contact">Demander un devis</a></div>
+        <div class="price reveal"><h3>Partenaire</h3><div class="amount">Sur devis <small>· 1 an</small></div><p class="desc">Pour les intégrateurs et les ESN.</p><ul><li>VM illimitées</li><li>Tous les clients, tous les projets</li><li>Accès anticipé aux nouveautés</li><li>Support prioritaire</li></ul><a class="btn ghost" href="#contact">Devenir partenaire</a></div>
+      </div>
+      <p class="price-note">Certaines fonctions des offres payantes (vagues planifiées, rapports, API) arrivent dans les prochaines versions.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Questions fréquentes</span><h2>Vous vous demandez sûrement…</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary>Glyde peut-il abîmer mes VM VMware ?</summary><p>Non. Glyde ne contient aucune fonction de suppression ou de reconfiguration côté VMware. Il lit l'inventaire, éteint proprement la VM pendant la copie et la rallume en mode test. En bascule, la source reste éteinte mais intacte.</p></details>
+        <details class="reveal"><summary>Faut-il installer quelque chose dans mes VM ?</summary><p>Non. Aucun agent. Les IP sont relevées par VMware Tools (ou saisies à la main), et la préparation de la copie (pilotes VirtIO, réseau) se fait hors ligne sur le nœud Proxmox.</p></details>
+        <details class="reveal"><summary>Combien de temps la VM est-elle coupée ?</summary><p>La version actuelle migre à froid : la VM est éteinte pendant la copie de ses disques. Une migration « tiède », où seule la dernière synchronisation demande une coupure de quelques minutes, est en préparation.</p></details>
+        <details class="reveal"><summary>Quels systèmes sont pris en charge ?</summary><p>Linux avec netplan, NetworkManager ou ifupdown, et Windows Server. Les VM avec des disques RDM ou indépendants, un vTPM ou un chiffrement vSphere sont détectées et bloquées avant migration.</p></details>
+        <details class="reveal"><summary>Où tourne Glyde ?</summary><p>Sur un poste Windows, comme une application classique, ou sur un serveur Linux (une VM ou un conteneur sur votre Proxmox convient) avec une interface web. C'est un seul exécutable, sans dépendance.</p></details>
+        <details class="reveal"><summary>Puis-je essayer sans infrastructure ?</summary><p>Oui. Le mode démo simule un vCenter, trois hôtes ESXi et un nœud Proxmox : vous pouvez tout explorer, lancer des vagues et voir le résultat, sans rien toucher.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Téléchargement et contact -->
+  <section id="telecharger">
+    <div class="wrap">
+      <div class="final reveal" id="contact">
+        <h2>Prêt à glisser vers Proxmox ?</h2>
+        <p>Téléchargez Glyde, lancez la démo en un double-clic, puis migrez vos dix premières VM gratuitement.</p>
+        <div class="ctas"><a class="btn light" href="#telecharger">Télécharger pour Windows</a><a class="btn light" href="#telecharger">Linux (serveur)</a><a class="btn outline" href="#contact">Demander une démo</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="index.html"><img class="mark" src="assets/glyde-mark.png" alt=""><img class="word" src="assets/glyde-wordmark.png" alt="Glyde"></a><p class="about">La migration de VMware vers Proxmox VE, sûre et sans rien casser.</p></div>
+    <div><h4>Produit</h4><a href="fonctionnalites.html">Fonctionnalités</a><a href="#securite">Sécurité</a><a href="#tarifs">Tarifs</a><a href="#telecharger">Télécharger</a></div>
+    <div><h4>Développeurs</h4><a href="api.html">Documentation de l'API</a><a href="api.html#auth">Authentification</a><a href="api.html#waves">Vagues</a></div>
+    <div><h4>Ressources</h4><a href="#faq">FAQ</a><a href="fonctionnalites.html#prerequis">Prérequis</a><a href="#contact">Contact</a></div>
+    <p class="legal">© 2026 Hugo Bertagna. Glyde est un logiciel propriétaire. VMware, vSphere et ESXi sont des marques de Broadcom Inc. Proxmox est une marque de Proxmox Server Solutions GmbH. Glyde n'est affilié à aucune de ces sociétés. Photo de serveurs : Victor Grigas, CC BY-SA 3.0. Police Inter, SIL Open Font License 1.1.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
