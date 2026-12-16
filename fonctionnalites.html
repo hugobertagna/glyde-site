@@ -3,14 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fonctionnalités · Glyde</title>
+<title>Fonctionnalités de Glyde</title>
 <meta name="description" content="Tout ce que fait Glyde pour migrer vos VM de VMware vers Proxmox VE : inventaire, pré-contrôles, IP conservées, vagues, modes test et bascule, préparation hors ligne.">
 <link rel="icon" href="assets/glyde-mark.png" type="image/png">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Glyde, accueil"><img class="mark" src="assets/glyde-mark.png" alt=""><img class="word" src="assets/glyde-wordmark.png" alt="Glyde"></a>
@@ -27,14 +25,12 @@
 
 <main class="wrap">
   <div class="page-hero">
-    <span class="eyebrow reveal">Fonctionnalités</span>
-    <h1 class="reveal">De l'inventaire à la bascule,<br><span class="grad-text">chaque étape est guidée</span></h1>
+    <h1 class="reveal">De l'inventaire à la bascule, Glyde vous guide à chaque étape de la migration.</h1>
     <p class="reveal">Glyde orchestre l'import natif de Proxmox et ajoute ce qui manque pour migrer sereinement : les vérifications, les IP, les vagues et le suivi.</p>
   </div>
 
   <div class="feature reveal">
     <div class="txt">
-      <span class="eyebrow">Inventaire</span>
       <h2>Tout votre vCenter, lu en quelques secondes</h2>
       <p>Les hôtes et leurs VM sont lus en parallèle. Pour chaque VM : système, processeurs, mémoire, disques, cartes réseau, adresses IP et état.</p>
       <ul>
@@ -47,23 +43,23 @@
   </div>
 
   <section id="controles" style="padding-top:100px">
-    <div class="sec-head reveal"><span class="eyebrow">Pré-contrôles</span><h2>Ce que Glyde vérifie avant de toucher à quoi que ce soit</h2><p>Un contrôle bloquant empêche la VM d'entrer dans une vague. Un avertissement vous prévient sans bloquer.</p></div>
+    <div class="sec-head reveal"><h2>Ce que Glyde vérifie avant de toucher à quoi que ce soit</h2><p>Un contrôle bloquant empêche la VM d'entrer dans une vague. Un avertissement vous prévient sans bloquer.</p></div>
     <div class="table reveal">
       <table>
         <thead><tr><th>Contrôle</th><th>Effet</th><th>Pourquoi</th></tr></thead>
         <tbody>
-          <tr><td>Snapshot VMware existant</td><td><span class="chip bad">Bloquant</span></td><td>L'import lit mal une chaîne de snapshots : à consolider avant.</td></tr>
-          <tr><td>Disque RDM</td><td><span class="chip bad">Bloquant</span></td><td>Un disque physique mappé ne se copie pas comme un disque virtuel.</td></tr>
-          <tr><td>Disque en mode indépendant</td><td><span class="chip bad">Bloquant</span></td><td>À repasser en mode dépendant pour une copie cohérente.</td></tr>
-          <tr><td>vTPM présent</td><td><span class="chip bad">Bloquant</span></td><td>Son contenu (BitLocker, clés) ne peut pas être repris.</td></tr>
-          <tr><td>VM chiffrée par vSphere</td><td><span class="chip bad">Bloquant</span></td><td>À déchiffrer avant la migration.</td></tr>
-          <tr><td>Firmware non pris en charge</td><td><span class="chip bad">Bloquant</span></td><td>Seuls BIOS et UEFI sont repris.</td></tr>
-          <tr><td>Contrôles matériels impossibles</td><td><span class="chip bad">Bloquant</span></td><td>Sans ces vérifications, une VM à risque pourrait passer : Glyde préfère bloquer.</td></tr>
-          <tr><td>Secure Boot UEFI</td><td><span class="chip warn">Avertissement</span></td><td>À vérifier au premier démarrage de la copie.</td></tr>
-          <tr><td>Contrôleur disque inhabituel</td><td><span class="chip warn">Avertissement</span></td><td>BusLogic, NVMe ou LSI Logic parallèle en UEFI demandent une vérification.</td></tr>
-          <tr><td>VMware Tools arrêtés</td><td><span class="chip warn">Avertissement</span></td><td>L'extinction propre est impossible : l'extinction forcée doit être autorisée.</td></tr>
-          <tr><td>Espace insuffisant</td><td><span class="chip warn">Avertissement</span></td><td>Les disques dépassent l'espace libre du stockage Proxmox choisi.</td></tr>
-          <tr><td>OS non reconnu, IP inconnues</td><td><span class="chip warn">Avertissement</span></td><td>Le réseau de la copie est à vérifier, ou les IP à saisir.</td></tr>
+          <tr><td>Snapshot VMware existant</td><td><b class="bad-t">Bloquant</b></td><td>L'import lit mal une chaîne de snapshots : à consolider avant.</td></tr>
+          <tr><td>Disque RDM</td><td><b class="bad-t">Bloquant</b></td><td>Un disque physique mappé ne se copie pas comme un disque virtuel.</td></tr>
+          <tr><td>Disque en mode indépendant</td><td><b class="bad-t">Bloquant</b></td><td>À repasser en mode dépendant pour une copie cohérente.</td></tr>
+          <tr><td>vTPM présent</td><td><b class="bad-t">Bloquant</b></td><td>Son contenu (BitLocker, clés) ne peut pas être repris.</td></tr>
+          <tr><td>VM chiffrée par vSphere</td><td><b class="bad-t">Bloquant</b></td><td>À déchiffrer avant la migration.</td></tr>
+          <tr><td>Firmware non pris en charge</td><td><b class="bad-t">Bloquant</b></td><td>Seuls BIOS et UEFI sont repris.</td></tr>
+          <tr><td>Contrôles matériels impossibles</td><td><b class="bad-t">Bloquant</b></td><td>Sans ces vérifications, une VM à risque pourrait passer : Glyde préfère bloquer.</td></tr>
+          <tr><td>Secure Boot UEFI</td><td><b class="warn-t">Avertissement</b></td><td>À vérifier au premier démarrage de la copie.</td></tr>
+          <tr><td>Contrôleur disque inhabituel</td><td><b class="warn-t">Avertissement</b></td><td>BusLogic, NVMe ou LSI Logic parallèle en UEFI demandent une vérification.</td></tr>
+          <tr><td>VMware Tools arrêtés</td><td><b class="warn-t">Avertissement</b></td><td>L'extinction propre est impossible : l'extinction forcée doit être autorisée.</td></tr>
+          <tr><td>Espace insuffisant</td><td><b class="warn-t">Avertissement</b></td><td>Les disques dépassent l'espace libre du stockage Proxmox choisi.</td></tr>
+          <tr><td>OS non reconnu, IP inconnues</td><td><b class="warn-t">Avertissement</b></td><td>Le réseau de la copie est à vérifier, ou les IP à saisir.</td></tr>
         </tbody>
       </table>
     </div>
@@ -71,7 +67,6 @@
 
   <div class="feature rev reveal">
     <div class="txt">
-      <span class="eyebrow">Réseau</span>
       <h2>Les adresses IP suivent la VM</h2>
       <p>C'est souvent le point le plus pénible d'une migration. Glyde le traite pour vous, directement dans la copie.</p>
       <ul>
@@ -87,7 +82,6 @@
 
   <div class="feature reveal">
     <div class="txt">
-      <span class="eyebrow">Vagues</span>
       <h2>Migrez par lots, suivez tout en direct</h2>
       <p>Une vague regroupe les VM à migrer ensemble. Vous choisissez le mode, le nœud, le stockage et le nombre de migrations en parallèle.</p>
       <ul>
@@ -101,7 +95,7 @@
   </div>
 
   <section id="modes" style="padding-top:100px">
-    <div class="sec-head reveal"><span class="eyebrow">Deux modes</span><h2>Tester d'abord, basculer ensuite</h2></div>
+    <div class="sec-head reveal"><h2>Vous testez d'abord sur une copie, puis vous basculez pour de bon</h2></div>
     <div class="table reveal">
       <table>
         <thead><tr><th></th><th>Mode test</th><th>Mode bascule</th></tr></thead>
@@ -116,7 +110,6 @@
 
   <div class="feature rev reveal">
     <div class="txt">
-      <span class="eyebrow">Application</span>
       <h2>Une vraie application, sur Windows comme sur Linux</h2>
       <p>Un seul exécutable, sans installation compliquée ni dépendance.</p>
       <ul>
@@ -130,7 +123,7 @@
   </div>
 
   <section id="prerequis" style="padding-top:100px">
-    <div class="sec-head reveal"><span class="eyebrow">Prérequis</span><h2>Ce qu'il vous faut</h2></div>
+    <div class="sec-head reveal"><h2>Ce qu'il vous faut pour utiliser Glyde</h2></div>
     <div class="table reveal">
       <table>
         <thead><tr><th>Composant</th><th>Version ou besoin</th></tr></thead>
@@ -146,18 +139,18 @@
   </section>
 
   <section id="feuille-de-route" style="padding-top:100px">
-    <div class="sec-head reveal"><span class="eyebrow">Feuille de route</span><h2>Ce qui arrive</h2></div>
+    <div class="sec-head reveal"><h2>Ce qui arrive dans les prochaines versions</h2></div>
     <div class="roadmap">
-      <article class="tile reveal"><span class="soon">Prochaine version</span><h3>API d'automatisation</h3><p>Clés d'accès, OpenAPI, suivi en direct, pour vos scripts et vos IA.</p></article>
-      <article class="tile reveal"><span class="soon">Prochaine version</span><h3>Validation après migration</h3><p>L'agent invité confirme que la copie répond, avec les bonnes IP et les bons ports.</p></article>
-      <article class="tile reveal"><span class="soon">Plus tard</span><h3>Migration tiède</h3><p>Copie pendant que la VM tourne, coupure limitée à la dernière synchronisation.</p></article>
+      <article class="tile reveal"><h3>API d'automatisation</h3><p>Clés d'accès, OpenAPI, suivi en direct, pour vos scripts et vos IA.</p><p class="note">Prévu pour la prochaine version.</p></article>
+      <article class="tile reveal"><h3>Validation après migration</h3><p>L'agent invité confirme que la copie répond, avec les bonnes IP et les bons ports.</p><p class="note">Prévu pour la prochaine version.</p></article>
+      <article class="tile reveal"><h3>Une migration tiède avec une coupure courte</h3><p>Copie pendant que la VM tourne, coupure limitée à la dernière synchronisation.</p><p class="note">Prévu dans une version ultérieure.</p></article>
     </div>
   </section>
 
   <div class="final reveal">
-    <h2>Essayez la démo en un double-clic</h2>
+    <h2>Essayez toute l'application sur la démo, en un double-clic</h2>
     <p>Aucune infrastructure nécessaire : Glyde simule un vCenter, trois hôtes et un nœud Proxmox.</p>
-    <div class="ctas"><a class="btn light" href="index.html#telecharger">Télécharger Glyde</a><a class="btn outline" href="api.html">Voir l'API</a></div>
+    <div class="ctas"><a class="btn primary" href="index.html#telecharger">Télécharger Glyde</a><a class="btn ghost" href="api.html">Voir l'API</a></div>
   </div>
 </main>
 
